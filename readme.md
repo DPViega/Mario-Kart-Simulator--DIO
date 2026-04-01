@@ -1,103 +1,59 @@
-<h1>Desafio de projeto do Felipão: Mario Kart.JS</h1>
+# 🏎️ Super Mario Kart Simulator - Node.js
 
-<table>
-        <tr>
-            <td>
-                <img src="./docs/header.gif" alt="Mario Kart" width="400">
-            </td>
-            <td>
-                <b>Objetivo:</b>
-                <p>Mario Kart é uma série de jogos de corrida desenvolvida e publicada pela Nintendo. Nosso desafio será criar uma lógica de um jogo de vídeo game para simular corridas de Mario Kart, levando em consideração as regras e mecânicas abaixo.</p>
-            </td>
-        </tr>
-    </table>
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white) 
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 
-<h2>Players</h2>
-      <table style="border-collapse: collapse; width: 800px; margin: 0 auto;">
-        <tr>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Mario</p>
-                <img src="./docs/mario.gif" alt="Mario Kart" width="60" height="60">
-            </td>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Velocidade: 4</p>
-                <p>Manobrabilidade: 3</p>
-                <p>Poder: 3</p>
-            </td>
-             <td style="border: 1px solid black; text-align: center;">
-                <p>Peach</p>
-                <img src="./docs/peach.gif" alt="Mario Kart" width="60" height="60">
-            </td>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Velocidade: 3</p>
-                <p>Manobrabilidade: 4</p>
-                <p>Poder: 2</p>
-            </td>
-              <td style="border: 1px solid black; text-align: center;">
-                <p>Yoshi</p>
-                <img src="./docs/yoshi.gif" alt="Mario Kart" width="60" height="60">
-            </td>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Velocidade: 2</p>
-                <p>Manobrabilidade: 4</p>
-                <p>Poder: 3</p>
-            </td>
-        </tr>
-        <tr>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Bowser</p>
-                <img src="./docs/bowser.gif" alt="Mario Kart" width="60" height="60">
-            </td>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Velocidade: 5</p>
-                <p>Manobrabilidade: 2</p>
-                <p>Poder: 5</p>
-            </td>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Luigi</p>
-                <img src="./docs/luigi.gif" alt="Mario Kart" width="60" height="60">
-            </td>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Velocidade: 3</p>
-                <p>Manobrabilidade: 4</p>
-                <p>Poder: 4</p>
-            </td>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Donkey Kong</p>
-                <img src="./docs/dk.gif" alt="Mario Kart" width="60" height="60">
-            </td>
-            <td style="border: 1px solid black; text-align: center;">
-                <p>Velocidade: 2</p>
-                <p>Manobrabilidade: 2</p>
-                <p>Poder: 5</p>
-            </td>
-        </tr>
-    </table>
+Um simulador de corrida do Mario Kart construído inteiramente no terminal usando **JavaScript** e executado via **Node.js**. Este projeto foi desenvolvido durante o bootcamp da DIO, como um desafio focado no desenvolvimento do pensamento lógico, uso de funções assíncronas e estruturação de dados.
 
-<p></p>
+---
 
-<h3>🕹️ Regras & mecânicas:</h3>
+## 🏁 Sobre o Projeto
 
-`<b>`Jogadores:`</b>`
+O objetivo deste projeto foi construir a *engine* (motor) de uma corrida simulada entre dois personagens clássicos do Mario Kart. A corrida não possui elementos gráficos; em vez disso, ela acontece como uma série de turnos rodando no terminal, onde blocos aleatórios (Retas, Curvas e Confrontos) são sorteados para definir as pontuações até que se tenha um vencedor!
 
-<input type="checkbox" id="jogadores-item" />
-<label for="jogadores-item">O Computador deve receber dois personagens para disputar a corrida em um objeto cada</label>
+### 🎯 Habilidades Desenvolvidas
+- Lógica de programação complexa.
+- Estruturação e manipulação de objetos e arrays em JavaScript.
+- Uso de Funções Assíncronas (`async`/`await`) para lidar com pequenos "delays" no terminal e gerenciar blocos independentes.
+- Refatoração para código limpo (*Clean Code*) focado em responsabilidades únicas.
+- Formatação e estilização de exibição de dados no terminal de forma amigável.
 
-`<b>`Pistas:`</b>`
+---
 
-<ul>
-  <li><input type="checkbox" id="pistas-1-item" /> <label for="pistas-1-item">Os personagens irão correr em uma pista aleatória de 5 rodadas</label></li>
-  <li><input type="checkbox" id="pistas-2-item" /> <label for="pistas-2-item">A cada rodada, será sorteado um bloco da pista que pode ser uma reta, curva ou confronto</label>
-    <ul>
-      <li><input type="checkbox" id="pistas-2-1-item" /> <label for="pistas-2-1-item">Caso o bloco da pista seja uma RETA, o jogador deve jogar um dado de 6 lados e somar o atributo VELOCIDADE, quem vencer ganha um ponto</label></li>
-      <li><input type="checkbox" id="pistas-2-2-item" /> <label for="pistas-2-2-item">Caso o bloco da pista seja uma CURVA, o jogador deve jogar um dado de 6 lados e somar o atributo MANOBRABILIDADE, quem vencer ganha um ponto</label></li>
-      <li><input type="checkbox" id="pistas-2-3-item" /> <label for="pistas-2-3-item">Caso o bloco da pista seja um CONFRONTO, o jogador deve jogar um dado de 6 lados e somar o atributo PODER, quem perder, perde um ponto</label></li>
-      <li><input type="checkbox" id="pistas-2-3-item" /> <label for="pistas-2-3-item">Nenhum jogador pode ter pontuação negativa (valores abaixo de 0)</label></li>
-    </ul>
-  </li>
-</ul>
+## 🚀 Passo a Passo: Como Executar
 
-`<b>`Condição de vitória:`</b>`
+Se quiser reproduzir ou testar o projeto rodando na sua própria máquina, siga os passos abaixo:
 
-<input type="checkbox" id="vitoria-item" />
-<label for="vitoria-item">Ao final, vence quem acumulou mais pontos</label>
+### 1. Pré-requisitos
+Certifique-se de que você tem o ambiente Node instalado na sua máquina:
+- [Baixar Node.js](https://nodejs.org/pt-br/) (versão 18.x ou superior recomendada)
+
+### 2. Clonando e Executando
+Abra o seu terminal (Prompt de Comando, PowerShell, ou terminal do VS Code) e rode os comandos:
+
+```bash
+# Clone este repositório para o seu computador
+git clone https://github.com/DPViega/Mario-Kart-Simulator--DIO.git
+
+# Acesse a pasta do projeto
+cd Mario-Kart-Simulator--DIO
+
+# Execute o arquivo principal da engine no Node.js
+node index.js
+```
+
+Após rodar o último comando, a simulação começará no seu terminal, exibindo rodada por rodada até coroar o vencedor! 🏆
+
+---
+
+## 🔗 Links Úteis
+
+Aqui estão algumas referências e links úteis que usei como base e que também são do meu portfólio:
+
+- **[Acessar o Repositório Oficial do Projeto no GitHub](https://github.com/DPViega/Mario-Kart-Simulator--DIO)**
+- [Meu Portfolio (Filipe Gabriel)](https://filipegabriel.com) *— Conheça mais da minha trajetória como Desenvolvedor.*
+- [Documentação Oficial do Node.js](https://nodejs.org/pt-br/docs/)
+- [DIO (Digital Innovation One)](https://web.dio.me/) *— Plataforma onde realizei este desafio Bootcamp Node.js.*
+
+---
+*Desenvolvido com ☕, raciocínio lógico e muito código por [Filipe Gabriel](https://github.com/DPViega).*
